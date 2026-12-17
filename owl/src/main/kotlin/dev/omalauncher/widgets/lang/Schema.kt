@@ -31,7 +31,7 @@ internal val KINDS: Map<String, Kind> =
         "Terminal" to Kind(setOf("command", "fontSize"), Children.NONE),
         "Browser" to Kind(setOf("url", "js", "zoom"), Children.NONE),
         "Slider" to Kind(setOf("value", "min", "max", "step", "color", "track", "live"), Children.NONE),
-        "Input" to Kind(setOf("text", "placeholder", "color", "fontSize", "font", "clear", "focus", "underline", "password", "lines"), Children.NONE),
+        "Input" to Kind(setOf("text", "placeholder", "color", "fontSize", "font", "clear", "focus", "underline", "password", "lines", "capitalize"), Children.NONE),
         "Popup" to Kind(setOf("position", "gap", "align"), Children.UI),
     )
 
@@ -145,7 +145,8 @@ internal val SINCE =
         listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
         listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
         mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
-        listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 }
+        listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 } +
+        mapOf("Input.capitalize" to 34)
 
 const val STORE_APP = "launcher:store"
 

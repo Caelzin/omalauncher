@@ -46,6 +46,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -186,6 +187,7 @@ internal fun InputNode(
     val clear = p.observe("clear")?.truthy == true
     val underline = p.observe("underline")?.truthy != false
     val password = p.observe("password")?.truthy == true
+    val capitalize = !password && p.observe("capitalize")?.truthy == true
     val lines = if (password) 1 else p.observe("lines")?.num()?.toInt()?.coerceIn(1, 100) ?: 1
     val multiLine = lines > 1
     val color = p.color("color") { Palette.foreground }
@@ -279,6 +281,7 @@ internal fun InputNode(
             cursorBrush = SolidColor(Palette.accent),
             keyboardOptions =
                 KeyboardOptions(
+                    capitalization = if (capitalize) KeyboardCapitalization.Sentences else KeyboardCapitalization.Unspecified,
                     keyboardType = if (password) KeyboardType.Password else KeyboardType.Unspecified,
                     imeAction = if (onSubmit != null) ImeAction.Send else if (multiLine) ImeAction.Default else ImeAction.Done,
                 ),

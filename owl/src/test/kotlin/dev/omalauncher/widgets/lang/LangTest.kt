@@ -1225,6 +1225,13 @@ class LangTest {
         assertTrue(compileError("widget {\n meta { owl: 9 }\n Input { underline: false } }").contains("Input.underline needs owl 10"))
     }
 
+    @Test fun inputCapitalizationNeedsOwl34() {
+        Compiler.compile("widget {\n meta { owl: 34 }\n Input { capitalize: true } }")
+        assertTrue(
+            compileError("widget {\n meta { owl: 33 }\n Input { capitalize: true } }").contains("Input.capitalize needs owl 34"),
+        )
+    }
+
     @Test fun inputsTakeAFontFromOwl29() {
         val p =
             Compiler.compile(

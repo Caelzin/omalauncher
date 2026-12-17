@@ -36,6 +36,17 @@ window opens as its own Android task, with its own card in Recents.
 Needs an arm64 phone with Android 10 or newer. Without Linux, the launcher still
 has the themes, wallpapers, Android apps and the widgets that don't run commands.
 
+## Upstream base and differences
+
+This copy is based on [Omalauncher v1.22.0](https://github.com/SimonSchubert/omalauncher/releases/tag/v1.22.0)
+(upstream commit `ce4e9eae431e4830cd146ca4306d3f21a5dd5e0f`).
+
+- OWL 34 adds `Input { capitalize: true }`, which asks the Android keyboard
+  to capitalize the start of sentences, including when opening an empty field.
+  In the “Дела” widget, use `capitalize: editing < 0` on the task field
+  to enable it when adding a task.
+  Password fields ignore the setting.
+
 ## Using it
 
 The bar: the one input at the bottom of the home screen opens apps and asks
