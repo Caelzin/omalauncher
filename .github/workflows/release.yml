@@ -97,6 +97,7 @@ jobs:
           cp app/build/outputs/mapping/playRelease/mapping.txt "mapping-play-${{ steps.version.outputs.name }}.txt"
 
       - uses: actions/attest-build-provenance@v4
+        if: ${{ !github.event.repository.private }}
         with:
           subject-path: ${{ steps.apk.outputs.file }}
 

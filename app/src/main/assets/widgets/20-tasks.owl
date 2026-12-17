@@ -1,0 +1,160 @@
+widget "Дела" {
+  page: 1
+  order: 2
+  size: 3x3
+  meta { owl: 34 }
+  state tasks = [] persist
+  state finished = false
+  state editing = -1
+  state draft = ""
+  state typing = false
+  state confirm = false
+  let pending = tasks.filter(t => !t.done)
+  let completed = range(len(tasks)).filter(j => tasks[j].done)
+  let shown = finished ? completed : range(len(tasks)).filter(j => !tasks[j].done)
+  onTap: { finished = false; editing = -1; draft = ""; typing = false; confirm = false; screen() }
+  Column {
+    fill: true
+    gap: 1
+    Row {
+      align: center
+      Text { text: "Дела"; bold: true; fontSize: 12 }
+      Text { text: "${len(pending)}"; style: muted; fontSize: 10; weight: 1 }
+      Text { text: "+"; color: accent; fontSize: 18; width: 36; align: center
+        onTap: { finished = false; editing = -1; draft = ""; typing = true; confirm = false; screen() }
+      }
+    }
+    if len(pending) == 0 {
+        Text { text: len(tasks) == 0 ? "Пока дел нет" : "Всё сделано"; style: muted; fontSize: 10 }
+    } else {
+      Column {
+        lazy: true
+        weight: 1
+        gap: 1
+        for item in pending {
+          Row {
+            gap: 4
+            Text { text: "•"; color: accent; fontSize: 11 }
+            Text { text: item.name; weight: 1; maxLines: 1; fontSize: 11 }
+          }
+        }
+      }
+    }
+  }
+  screen {
+    title: ""
+    Column {
+      fill: true
+      padding: [8, 0]
+      offset: [0, -44]
+      gap: 12
+      Row {
+        padding: [0, 0, 36, 0]
+        gap: 0
+        Column {
+          weight: 1
+          gap: 0
+          background: alpha(accent, !finished ? 0.14 : 0.03)
+          onTap: { finished = false; confirm = false }
+          Text { text: "В работе · ${len(pending)}"; fill: width; align: center; padding: [0, 10]; color: !finished ? accent : muted; bold: !finished }
+          Spacer { fill: width; height: 2; background: !finished ? accent : alpha(muted, 0.25) }
+        }
+        Column {
+          weight: 1
+          gap: 0
+          background: alpha(accent, finished ? 0.14 : 0.03)
+          onTap: { finished = true; confirm = false }
+          Text { text: "Готово · ${len(completed)}"; fill: width; align: center; padding: [0, 10]; color: finished ? accent : muted; bold: finished }
+          Spacer { fill: width; height: 2; background: finished ? accent : alpha(muted, 0.25) }
+        }
+      }
+      Row {
+        align: center
+        Input {
+          weight: 1
+          placeholder: "Новое дело"
+          text: draft
+          focus: typing
+          capitalize: editing < 0
+          onChange: draft = value
+          onSubmit: {
+            if trim(value) != "" {
+              if editing < 0 { tasks = [{name: upper(take(trim(value), 1)) + drop(trim(value), 1), done: false}] + tasks; finished = false }
+              else { tasks = set(tasks, editing, set(tasks[editing], "name", trim(value))) }
+              draft = ""; editing = -1; confirm = false; typing = false
+            }
+          }
+        }
+        Button {
+          text: editing < 0 ? "Добавить" : "Сохранить"
+          onTap: {
+            if trim(draft) != "" {
+              if editing < 0 { tasks = [{name: upper(take(trim(draft), 1)) + drop(trim(draft), 1), done: false}] + tasks; finished = false }
+              else { tasks = set(tasks, editing, set(tasks[editing], "name", trim(draft))) }
+              draft = ""; editing = -1; confirm = false; typing = false
+            }
+          }
+        }
+      }
+      if editing >= 0 {
+        Row {
+          Button { text: "Отмена"; onTap: { editing = -1; draft = ""; typing = false; confirm = false } }
+          if !tasks[editing].done {
+            Button { text: confirm ? "Точно удалить?" : "Удалить"
+              onTap: {
+                if confirm { tasks = remove(tasks, editing); editing = -1; draft = ""; typing = false; confirm = false }
+                else { confirm = true }
+              }
+            }
+          }
+        }
+      }
+      if len(shown) == 0 {
+        Text { text: finished ? "Здесь появятся выполненные дела" : "Нет активных дел"; style: muted }
+      }
+      Column {
+        weight: 1
+        lazy: true
+        for idx in shown {
+          Row {
+            align: center
+            gap: 3
+            Canvas {
+              width: 30
+              height: 42
+              onTap: { tasks = set(tasks, idx, set(tasks[idx], "done", !tasks[idx].done)); confirm = false }
+              if tasks[idx].done {
+                rect(5, 11, 20, 20, radius: 4, fill: accent)
+                line(10, 21, 14, 25, stroke: background, width: 2, cap: round)
+                line(14, 25, 21, 17, stroke: background, width: 2, cap: round)
+              } else {
+                rect(6, 12, 18, 18, radius: 3, stroke: accent, width: 1.8)
+              }
+            }
+            Text { text: tasks[idx].name; weight: 1; fontSize: 16; padding: [0, 10]
+              color: tasks[idx].done ? muted : foreground
+              onTap: { editing = idx; draft = tasks[idx].name; typing = true; confirm = false }
+            }
+            if tasks[idx].done {
+              Canvas {
+                width: 38
+                height: 42
+                onTap: {
+                  if editing == idx { editing = -1; draft = ""; typing = false }
+                  else if editing > idx { editing = editing - 1 }
+                  confirm = false
+                  tasks = remove(tasks, idx)
+                }
+                rect(13, 16, 12, 14, radius: 2, stroke: muted, width: 1.6)
+                line(11, 16, 27, 16, stroke: muted, width: 1.8, cap: round)
+                line(16, 13, 22, 13, stroke: muted, width: 2, cap: round)
+                line(17, 20, 17, 26, stroke: muted, width: 1.5)
+                line(21, 20, 21, 26, stroke: muted, width: 1.5)
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

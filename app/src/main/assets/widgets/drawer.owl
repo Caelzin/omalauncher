@@ -2,7 +2,7 @@ panel "app drawer" {
   // The app drawer: swiping up on home opens it, above the prompt bar. It's a panel like any other, so it's yours to
   // change: ask your agent to edit it, or pick another panel in settings › gestures. .stock-drawer.owl next to it is
   // this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
-  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.9"; license: "MIT"; category: "system"; owl: 32 }
+  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.5"; license: "MIT"; category: "system"; owl: 34 }
   // The launcher's gear, as its settings buttons draw it; currentColor takes the accent.
   asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   // A shopping bag with a sparkle cut out of it, the app store tile's icon; currentColor takes the tint.
@@ -16,6 +16,7 @@ panel "app drawer" {
       pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share"
       settings: "settings"; turnOn: "turn on"; pause: "pause"; installing: "installing…"; installLinux: "install linux"
       open: "open"; ask: "ask"; askInstallLinux: "ask an agent · install linux"; askInstallAgent: "ask an agent · install one"
+      editTags: "Tags"; tagsHint: "Tags separated by commas"; saveTags: "Save"; cancelTags: "Cancel"; noTagsFound: "No apps with this tag"
       askAgent: (bin, text) => "ask ${bin}: ${text}"
     }
     id {
@@ -24,6 +25,7 @@ panel "app drawer" {
       pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan"
       settings: "setelan"; turnOn: "aktifkan"; pause: "jeda"; installing: "menginstal…"; installLinux: "instal linux"
       open: "buka"; ask: "tanya"; askInstallLinux: "tanya agen · instal linux"; askInstallAgent: "tanya agen · instal satu"
+      editTags: "Tag"; tagsHint: "Pisahkan tag dengan koma"; saveTags: "Simpan"; cancelTags: "Batal"; noTagsFound: "Tidak ada aplikasi dengan tag ini"
       askAgent: (bin, text) => "tanya ${bin}: ${text}"
     }
     es {
@@ -32,6 +34,7 @@ panel "app drawer" {
       pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir"
       settings: "configuración"; turnOn: "activar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
       open: "abrir"; ask: "preguntar"; askInstallLinux: "preguntar a un agente · instalar linux"; askInstallAgent: "preguntar a un agente · instalar uno"
+      editTags: "Etiquetas"; tagsHint: "Etiquetas separadas por comas"; saveTags: "Guardar"; cancelTags: "Cancelar"; noTagsFound: "No hay apps con esta etiqueta"
       askAgent: (bin, text) => "preguntar a ${bin}: ${text}"
     }
     pt {
@@ -40,6 +43,7 @@ panel "app drawer" {
       pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar"
       settings: "configurações"; turnOn: "ativar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
       open: "abrir"; ask: "perguntar"; askInstallLinux: "perguntar a um agente · instalar linux"; askInstallAgent: "perguntar a um agente · instalar um"
+      editTags: "Etiquetas"; tagsHint: "Etiquetas separadas por vírgulas"; saveTags: "Salvar"; cancelTags: "Cancelar"; noTagsFound: "Nenhum app com esta etiqueta"
       askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"
     }
     de {
@@ -48,6 +52,7 @@ panel "app drawer" {
       pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen"
       settings: "einstellungen"; turnOn: "aktivieren"; pause: "pausieren"; installing: "wird installiert…"; installLinux: "linux installieren"
       open: "öffnen"; ask: "fragen"; askInstallLinux: "einen agenten fragen · linux installieren"; askInstallAgent: "einen agenten fragen · einen installieren"
+      editTags: "Tags"; tagsHint: "Tags durch Kommas trennen"; saveTags: "Speichern"; cancelTags: "Abbrechen"; noTagsFound: "Keine Apps mit diesem Tag"
       askAgent: (bin, text) => "${bin} fragen: ${text}"
     }
     zh {
@@ -56,15 +61,8 @@ panel "app drawer" {
       pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享"
       settings: "设置"; turnOn: "开启"; pause: "暂停"; installing: "正在安装…"; installLinux: "安装 linux"
       open: "打开"; ask: "提问"; askInstallLinux: "问智能体 · 安装 linux"; askInstallAgent: "问智能体 · 先装一个"
+      editTags: "标签"; tagsHint: "用逗号分隔标签"; saveTags: "保存"; cancelTags: "取消"; noTagsFound: "没有带此标签的应用"
       askAgent: (bin, text) => "问 ${bin}：${text}"
-    }
-    zht {
-      personal: "個人"; work: "工作"; apps: "應用程式"; linux: "linux"; shortcuts: "捷徑"; android: "android"
-      workApps: "工作應用程式"; workPaused: "工作應用程式已暫停"; linuxApps: "linux 應用程式"; appStore: "應用程式商店"
-      pin: "加到主畫面"; info: "應用程式資訊"; uninstall: "解除安裝"; remove: "移除"; edit: "編輯"; voice: "語音編輯"; share: "分享"
-      settings: "設定"; turnOn: "開啟"; pause: "暫停"; installing: "正在安裝…"; installLinux: "安裝 linux"
-      open: "開啟"; ask: "提問"; askInstallLinux: "問 AI 代理 · 安裝 linux"; askInstallAgent: "問 AI 代理 · 先裝一個"
-      askAgent: (bin, text) => "問 ${bin}：${text}"
     }
     ru {
       personal: "личные"; work: "рабочие"; apps: "приложения"; linux: "linux"; shortcuts: "ярлыки"; android: "android"
@@ -72,6 +70,7 @@ panel "app drawer" {
       pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться"
       settings: "настройки"; turnOn: "включить"; pause: "приостановить"; installing: "установка…"; installLinux: "установить linux"
       open: "открыть"; ask: "спросить"; askInstallLinux: "спросить агента · установить linux"; askInstallAgent: "спросить агента · установить агента"
+      editTags: "Теги"; tagsHint: "Теги через запятую"; saveTags: "Сохранить"; cancelTags: "Отмена"; noTagsFound: "Нет приложений с таким тегом"
       askAgent: (bin, text) => "спросить ${bin}: ${text}"
     }
     ja {
@@ -80,6 +79,7 @@ panel "app drawer" {
       pin: "ホームに追加"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有"
       settings: "設定"; turnOn: "オンにする"; pause: "一時停止"; installing: "インストール中…"; installLinux: "linux をインストール"
       open: "開く"; ask: "聞く"; askInstallLinux: "エージェントに聞く · linux をインストール"; askInstallAgent: "エージェントに聞く · まずインストール"
+      editTags: "タグ"; tagsHint: "タグをカンマで区切る"; saveTags: "保存"; cancelTags: "キャンセル"; noTagsFound: "このタグのアプリはありません"
       askAgent: (bin, text) => "${bin} に聞く：${text}"
     }
     uk {
@@ -88,6 +88,7 @@ panel "app drawer" {
       pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися"
       settings: "налаштування"; turnOn: "увімкнути"; pause: "призупинити"; installing: "встановлення…"; installLinux: "встановити linux"
       open: "відкрити"; ask: "запитати"; askInstallLinux: "запитати агента · встановити linux"; askInstallAgent: "запитати агента · встановити агента"
+      editTags: "Теги"; tagsHint: "Теги через кому"; saveTags: "Зберегти"; cancelTags: "Скасувати"; noTagsFound: "Немає додатків із таким тегом"
       askAgent: (bin, text) => "запитати ${bin}: ${text}"
     }
     fr {
@@ -96,6 +97,7 @@ panel "app drawer" {
       pin: "ajouter à l’accueil"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager"
       settings: "paramètres"; turnOn: "activer"; pause: "mettre en pause"; installing: "installation…"; installLinux: "installer linux"
       open: "ouvrir"; ask: "demander"; askInstallLinux: "demander à un agent · installer linux"; askInstallAgent: "demander à un agent · en installer un"
+      editTags: "Étiquettes"; tagsHint: "Séparez les étiquettes par des virgules"; saveTags: "Enregistrer"; cancelTags: "Annuler"; noTagsFound: "Aucune appli avec cette étiquette"
       askAgent: (bin, text) => "demander à ${bin} : ${text}"
     }
     tr {
@@ -105,6 +107,7 @@ panel "app drawer" {
       settings: "ayarlar"; turnOn: "etkinleştir"; pause: "duraklat"; installing: "yükleniyor…"; installLinux: "linux’u yükle"
       open: "aç"; ask: "sor"; askInstallLinux: "bir ajana sor · linux’u yükle"; askInstallAgent: "bir ajana sor · önce ajan yükle"
       // Not "${bin}’a sor": the suffix follows the name's vowels.
+      editTags: "Etiketler"; tagsHint: "Etiketleri virgülle ayırın"; saveTags: "Kaydet"; cancelTags: "İptal"; noTagsFound: "Bu etikete sahip uygulama yok"
       askAgent: (bin, text) => "${bin} ile sor: ${text}"
     }
     it {
@@ -113,6 +116,7 @@ panel "app drawer" {
       pin: "aggiungi alla schermata home"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi"
       settings: "impostazioni"; turnOn: "attiva"; pause: "metti in pausa"; installing: "installazione…"; installLinux: "installa linux"
       open: "apri"; ask: "chiedi"; askInstallLinux: "chiedi a un agente · installa linux"; askInstallAgent: "chiedi a un agente · installane uno"
+      editTags: "Etichette"; tagsHint: "Separa le etichette con virgole"; saveTags: "Salva"; cancelTags: "Annulla"; noTagsFound: "Nessuna app con questa etichetta"
       askAgent: (bin, text) => "chiedi a ${bin}: ${text}"
     }
     vi {
@@ -121,6 +125,7 @@ panel "app drawer" {
       pin: "thêm vào màn hình chính"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ"
       settings: "cài đặt"; turnOn: "bật"; pause: "tạm dừng"; installing: "đang cài đặt…"; installLinux: "cài đặt linux"
       open: "mở"; ask: "hỏi"; askInstallLinux: "hỏi tác nhân · cài đặt linux"; askInstallAgent: "hỏi tác nhân · cài một tác nhân"
+      editTags: "Thẻ"; tagsHint: "Phân cách các thẻ bằng dấu phẩy"; saveTags: "Lưu"; cancelTags: "Hủy"; noTagsFound: "Không có ứng dụng nào mang thẻ này"
       askAgent: (bin, text) => "hỏi ${bin}: ${text}"
     }
     ar {
@@ -129,6 +134,7 @@ panel "app drawer" {
       pin: "إضافة إلى الشاشة الرئيسية"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة"
       settings: "الإعدادات"; turnOn: "تفعيل"; pause: "إيقاف مؤقت"; installing: "جارٍ التثبيت…"; installLinux: "تثبيت linux"
       open: "فتح"; ask: "اسأل"; askInstallLinux: "اسأل وكيلا · ثبّت linux"; askInstallAgent: "اسأل وكيلا · ثبّت واحدا"
+      editTags: "الوسوم"; tagsHint: "افصل الوسوم بفواصل"; saveTags: "حفظ"; cancelTags: "إلغاء"; noTagsFound: "لا توجد تطبيقات بهذا الوسم"
       askAgent: (bin, text) => "اسأل ${bin}: ${text}"
     }
     fa {
@@ -137,49 +143,11 @@ panel "app drawer" {
       pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی"
       settings: "تنظیمات"; turnOn: "روشن کردن"; pause: "مکث"; installing: "در حال نصب…"; installLinux: "نصب linux"
       open: "باز کردن"; ask: "پرسیدن"; askInstallLinux: "از عامل بپرسید · نصب linux"; askInstallAgent: "از عامل بپرسید · نصب یک عامل"
+      editTags: "برچسب‌ها"; tagsHint: "برچسب‌ها را با ویرگول جدا کنید"; saveTags: "ذخیره"; cancelTags: "لغو"; noTagsFound: "برنامه‌ای با این برچسب وجود ندارد"
       askAgent: (bin, text) => "از ${bin} بپرسید: ${text}"
     }
-    ko {
-      personal: "개인"; work: "업무"; apps: "앱"; linux: "linux"; shortcuts: "바로가기"; android: "android"
-      workApps: "업무용 앱"; workPaused: "업무용 앱 일시중지됨"; linuxApps: "linux 앱"; appStore: "앱 스토어"
-      pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유"
-      settings: "설정"; turnOn: "사용"; pause: "일시중지"; installing: "설치 중…"; installLinux: "linux 설치"
-      open: "열기"; ask: "묻기"; askInstallLinux: "에이전트에게 묻기 · linux 설치"; askInstallAgent: "에이전트에게 묻기 · 에이전트 설치"
-      askAgent: (bin, text) => "${bin}에게 묻기: ${text}"
-    }
-    pl {
-      personal: "osobiste"; work: "służbowe"; apps: "aplikacje"; linux: "linux"; shortcuts: "skróty"; android: "android"
-      workApps: "aplikacje służbowe"; workPaused: "aplikacje służbowe wstrzymane"; linuxApps: "aplikacje linux"; appStore: "sklep z aplikacjami"
-      pin: "dodaj do ekranu głównego"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij"
-      settings: "ustawienia"; turnOn: "włącz"; pause: "wstrzymaj"; installing: "instalowanie…"; installLinux: "zainstaluj linux"
-      open: "otwórz"; ask: "zapytaj"; askInstallLinux: "zapytaj agenta · zainstaluj linux"; askInstallAgent: "zapytaj agenta · zainstaluj go"
-      askAgent: (bin, text) => "zapytaj ${bin}: ${text}"
-    }
-    th {
-      personal: "ส่วนตัว"; work: "งาน"; apps: "แอป"; linux: "linux"; shortcuts: "ทางลัด"; android: "android"
-      workApps: "แอปงาน"; workPaused: "แอปงานหยุดชั่วคราว"; linuxApps: "แอป linux"; appStore: "ร้านแอป"
-      pin: "เพิ่มลงในหน้าจอหลัก"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์"
-      settings: "การตั้งค่า"; turnOn: "เปิด"; pause: "หยุดชั่วคราว"; installing: "กำลังติดตั้ง…"; installLinux: "ติดตั้ง linux"
-      open: "เปิด"; ask: "ถาม"; askInstallLinux: "ถามเอเจนต์ · ติดตั้ง linux"; askInstallAgent: "ถามเอเจนต์ · ติดตั้งเอเจนต์ก่อน"
-      askAgent: (bin, text) => "ถาม ${bin}: ${text}"
-    }
-    cs {
-      personal: "osobní"; work: "pracovní"; apps: "aplikace"; linux: "linux"; shortcuts: "zkratky"; android: "android"
-      workApps: "pracovní aplikace"; workPaused: "pracovní aplikace pozastaveny"; linuxApps: "linuxové aplikace"; appStore: "obchod"
-      pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet"
-      settings: "nastavení"; turnOn: "zapnout"; pause: "pozastavit"; installing: "instaluje se…"; installLinux: "nainstalovat linux"
-      open: "otevřít"; ask: "zeptat se"; askInstallLinux: "zeptat se agenta · nainstalovat linux"; askInstallAgent: "zeptat se agenta · nainstalovat ho"
-      askAgent: (bin, text) => "zeptat se ${bin}: ${text}"
-    }
-    hu {
-      personal: "személyes"; work: "munkahelyi"; apps: "appok"; linux: "linux"; shortcuts: "parancsikonok"; android: "android"
-      workApps: "munkahelyi appok"; workPaused: "munkahelyi appok szüneteltetve"; linuxApps: "linuxos appok"; appStore: "áruház"
-      pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás"
-      settings: "beállítások"; turnOn: "bekapcsolás"; pause: "szüneteltetés"; installing: "telepítés…"; installLinux: "a linux telepítése"
-      open: "megnyitás"; ask: "kérdezés"; askInstallLinux: "ügynök kérdezése · a linux telepítése"; askInstallAgent: "ügynök kérdezése · telepítsen egyet"
-      askAgent: (bin, text) => "${bin} kérdezése: ${text}"
-    }
   }
+  requires { pacman: ["python"] }
   source d = android.drawer
   source ag = android.agents
   // The app whose long-press menu is open, by key, and the shortcuts it offers: null while they load, and the menu
@@ -187,14 +155,114 @@ panel "app drawer" {
   state menu = ""
   state menuShortcuts = null
   state tab = "personal"
-  // The result picked with the arrow or Tab keys, -1 for the ask row; null follows the ranking.
+  // Keyboard selection in search results, with -1 for the agent row.
   state pick = null
+  state appTags = {} persist
+  state tagApp = null
+  state tagDraft = ""
+  let editingTags = tagApp != null
+
+  // Keep the original value as the migration source for groups saved before stable IDs.
+  state appGroups = [] persist
+  state groupCatalog = null persist
+  source sharedGroups = file("~/.config/omalauncher/drawer-groups/catalog.json") json
+  let legacyCatalog = groupCatalog ?? {
+    revision: 0, groups: appGroups.map((g, i) => merge(g, {id: "drawer:legacy:" + i}))
+  }
+  state orderResponse = ""
+  let savedOrder = parseJson(orderResponse)
+  // Use the writer's confirmed result immediately, then follow newer changes from either editor.
+  let drawerGroups = savedOrder.revision != null && savedOrder.revision > (sharedGroups.revision ?? -1)
+    ? savedOrder.groups : (sharedGroups.groups ?? legacyCatalog.groups)
+  let groupCommand = "python3 ~/.config/omalauncher/widgets/bin/publish-drawer-groups.py "
+  state openedGroup = null
+  state creationRequest = 0
+  state pendingCreation = null
+  state createResponse = ""
+  on createResponse {
+    let created = parseJson(value)
+    if pendingCreation != null && pendingCreation == created.request {
+      pendingCreation = null
+      openedGroup = created.id
+    }
+  }
+  state groupDraft = null
+  state groupFilter = ""
+  state confirmDeleteGroup = false
+  let editingGroup = groupDraft != null
+  let currentGroup = find(drawerGroups, g => g.id == openedGroup)
+  state reordering = false
+  state draggedRow = null
+  state dragDistance = 0
+  let drawerBusy = editingTags || editingGroup || reordering
+  back: openedGroup != null
+  onBack: {
+    openedGroup = null
+    groupDraft = null
+    groupFilter = ""
+    confirmDeleteGroup = false
+    reordering = false
+    draggedRow = null
+    dragDistance = 0
+    menu = ""
+    menuShortcuts = null
+    tagApp = null
+    tagDraft = ""
+  }
+  onClose: {
+    openedGroup = null
+    pendingCreation = null
+    groupDraft = null
+    groupFilter = ""
+    confirmDeleteGroup = false
+    reordering = false
+    draggedRow = null
+    dragDistance = 0
+    menu = ""
+    menuShortcuts = null
+    tagApp = null
+    tagDraft = ""
+    pick = null
+    tab = "personal"
+  }
+  let groupText = lang() == "ru" ? {
+    title: "Группы", add: "+ Группа", name: "Название группы", filter: "Найти приложение",
+    edit: "Изменить", empty: "В группе пока нет приложений",
+    erase: "Удалить", confirm: "Удалить группу?",
+    orderGroups: "Порядок групп", orderApps: "Порядок приложений",
+    drag: "Перетащите за ≡", done: "Готово"
+  } : {
+    title: "Groups", add: "+ Group", name: "Group name", filter: "Find an app",
+    edit: "Edit", empty: "This group has no apps yet",
+    erase: "Delete", confirm: "Delete this group?",
+    orderGroups: "Group order", orderApps: "App order",
+    drag: "Drag by ≡", done: "Done"
+  }
 
   // As the launcher's drawer fits them: a column for every 76 dp.
   let cols = max(1, floor(((screenWidth ?? 400) - 24) / 76))
   let typed = trim(query)
   let searching = typed != ""
-  let mine = d.apps.filter(a => (tab == "work") == (a.profile == "work"))
+  let showingGroup = openedGroup != null && !searching
+  let profileApps = d.apps.filter(a => (tab == "work") == (a.profile == "work"))
+  let appsByKey = groupBy(d.apps, a => a.key)
+  let groupApps = (currentGroup.keys ?? []).map(k => get(appsByKey, k, [])[0]).filter(a => a != null)
+  let tabGroups = drawerGroups.filter(g => g.tab == tab)
+  let orderRows = openedGroup == null
+    ? tabGroups.map(g => {id: g.id, name: g.name})
+    : groupApps.map(a => {id: a.key, name: a.name})
+  let orderRowHeight = 48
+  let dropRow = draggedRow == null ? null : clamp(draggedRow + round(dragDistance / orderRowHeight, 0), 0, len(orderRows) - 1)
+  let groupedKeys = flatten(tabGroups.map(g => g.keys))
+  let mine = profileApps.filter(a => !contains(groupedKeys, a.key))
+  let otherGroupKeys = flatten(tabGroups.filter(g => g.id != openedGroup).map(g => g.keys))
+  // The saved membership stays fixed while checkboxes change the draft.
+  let savedGroupKeys = currentGroup.keys ?? []
+  let selectableApps = editingGroup ? profileApps.filter(a =>
+    contains(savedGroupKeys, a.key) || !contains(otherGroupKeys, a.key)) : []
+  let filteredEditApps = trim(groupFilter) == "" ? selectableApps : rank(selectableApps, trim(groupFilter))
+  let editApps = filteredEditApps.filter(a => contains(savedGroupKeys, a.key)) +
+    filteredEditApps.filter(a => !contains(savedGroupKeys, a.key))
   // Each section's id keys its rows; its title is the one shown.
   let sections = tab == "work" ? [
       {id: "shortcuts", title: str.shortcuts, apps: mine.filter(a => a.kind == "shortcut")},
@@ -207,35 +275,50 @@ panel "app drawer" {
       {id: "android", title: str.android, apps: mine.filter(a => a.kind == "android")}
     ]
   // A title, then rows of cols apps. Without Linux, its section is an offer to install it.
-  let rows = flatten(sections.filter(s => len(s.apps) > 0 || s.work || (s.linux && !linux)).map(s => flatten([
+  let groupRows = chunk(tabGroups, cols).map((cells, r) => {key: "g:" + r, cells: cells, groups: true})
+  let rows = [{key: "h:groups", title: groupText.title, groups: true}] + groupRows + flatten(sections.filter(s => len(s.apps) > 0 || s.work || (s.linux && !linux)).map(s => flatten([
       [{key: "h:" + s.id, title: s.linux && !linux ? str.linuxApps : s.title, work: s.work, offer: s.linux && !linux}],
       chunk(s.apps, cols).map((cells, r) => {key: s.id + ":" + r, cells: cells})
     ])))
   // Every profile's apps match while typing, best first; the list runs up from the bar, so the best sits right above it.
-  let hits = searching ? rank(d.apps, typed) : []
+  let tagSearch = startsWith(typed, "#")
+  let tagTerm = lower(trim(tagSearch ? sub(typed, 1, len(typed)) : typed))
+  let nameHits = searching && !tagSearch ? rank(d.apps, typed) : []
+  let nameKeys = nameHits.map(a => a.key)
+  let tagHits = searching ? d.apps.filter(a =>
+    !contains(nameKeys, a.key) && any(split(lower(get(appTags, a.key, "")), ","), tag => trim(tag) != "" && startsWith(trim(tag), tagTerm))
+  ) : []
+  let hits = nameHits + tagHits
   let hitRows = chunk(hits, cols).map((cells, r) => {key: "q:" + r, start: r * cols, cells: cells})
   // Enter opens the best match when it names an app well, as the bar does; anything else, a prompt of more lines among it, goes to the agent.
-  let opens = len(hits) > 0 && strongMatch(hits[0], typed)
+  let opens = tagSearch ? len(hits) > 0 : len(nameHits) > 0 && strongMatch(nameHits[0], typed)
   // What Enter acts on: a result by its place in hits, or -1 for the ask row.
   let chosen = pick ?? (opens ? 0 : -1)
   let agent = ag.default
   // With a keyboard: Up and Tab move the pick away from the bar, Down and Shift+Tab back; the ask row sits lowest.
   onKey: {
-    if searching {
-      pick = clamp(chosen + (value == "up" || value == "tab" ? 1 : -1), -1, len(hits) - 1)
+    if searching && !drawerBusy && (!tagSearch || len(hits) > 0) {
+      pick = clamp(chosen + (value == "up" || value == "tab" ? 1 : -1), tagSearch ? 0 : -1, len(hits) - 1)
     }
   }
 
   // Typing starts the pick over, at the best match.
-  on typed { pick = null }
+  on typed {
+    pick = null
+    if searching {
+      reordering = false
+      draggedRow = null
+      dragDistance = 0
+    }
+  }
 
   // How much the drawer covers home: near-opaque, as home's widgets showing through make the icons hard to read.
   opacity: 0.97
   // keyboard: false (with owl: 15 in meta) leaves the keyboard down as the drawer opens, until the bar is tapped.
-  enter: searching ? (chosen >= 0 ? "▸ " + str.open : "⏎ " + str.ask) : ""
+  enter: searching && !drawerBusy ? (chosen >= 0 ? "▶" : tagSearch ? "" : "⏎") : ""
   // An empty bar's Enter does nothing, as on home.
   onSubmit: {
-    if searching {
+    if searching && !drawerBusy && (!tagSearch || len(hits) > 0) {
       if chosen >= 0 {
         open(hits[chosen].key)
       } else if !linux {
@@ -247,38 +330,64 @@ panel "app drawer" {
   }
 
   // An app's icon as the drawer draws it: its own, its silhouette on a badge with monochrome icons, or its initials.
-  component AppIcon(a) {
+  component AppIcon(a, iconSize) {
     Box {
-      size: 52
+      size: iconSize
       align: topEnd
       Box {
-        size: 52
+        size: iconSize
         align: center
-        radius: 26 * corners
+        radius: iconSize / 2 * corners
         background: a.hasIcon && !d.monochrome ? transparent : surface
         if a.hasIcon {
-          Image { src: a.icon; size: d.monochrome ? 36 : 52; tint: d.monochrome ? accent : null; label: a.label }
+          Image { src: a.icon; size: d.monochrome ? iconSize * 36 / 52 : iconSize; tint: d.monochrome ? accent : null; label: a.label }
         } else {
-          Text { text: a.initials; fontSize: 18; color: accent }
+          Text { text: a.initials; fontSize: iconSize * 18 / 52; color: accent }
         }
       }
       // The notification dot, on the edge of a round icon as stock launchers draw it.
-      if a.dot {
+      if a.dot && iconSize >= 52 {
         Box { size: 12; radius: 6; offset: [-2, 2]; background: accent; border: 2; borderColor: background }
       }
     }
   }
 
-  // Always two lines tall, so a row keeps its height whichever apps fill it. A long word, like calculator, is set
-  // smaller, down to 9, so it doesn't break in the middle.
-  component Name(name) {
-    Text {
-      text: name
-      fontSize: clamp(112 / max(1, reduce(words(name), (longest, w) => max(longest, len(w)), 0)), 9, 12)
+  component GroupCell(g) {
+    let apps = (g.keys ?? []).map(k => get(appsByKey, k, [])[0]).filter(a => a != null)
+    Column {
+      weight: 1
       align: center
-      maxLines: 2
-      minLines: 2
-      fill: width
+      gap: 6
+      padding: [4, 10]
+      radius: 16 * corners
+      onTap: openedGroup = g.id
+      Box {
+        size: 52
+        align: center
+        background: surface
+        radius: 12 * corners
+        Column {
+          gap: 2
+          for r in range(2) {
+            Row {
+              gap: 2
+              for c in range(2) {
+                let a = apps[2 * r + c]
+                Box {
+                  size: 20
+                  align: center
+                  if a.hasIcon {
+                    Image { src: a.icon; size: 20; tint: d.monochrome ? accent : null; label: a.name }
+                  } else if a != null {
+                    Text { text: a.initials; fontSize: 9; color: accent }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      Text { text: g.name; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
     }
   }
 
@@ -300,8 +409,9 @@ panel "app drawer" {
         menu = a.key
         menuShortcuts = shortcuts(a.key)
       }
-      AppIcon { a: a }
-      Name { name: a.name }
+      AppIcon { a: a; iconSize: 52 }
+      // Always two lines tall, so a row keeps its height whichever apps fill it.
+      Text { text: a.name; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
       Popup {
         visible: menu == a.key && menuShortcuts != null
         position: above
@@ -322,6 +432,14 @@ panel "app drawer" {
           }
         }
         Spacer { visible: len(menuShortcuts) > 0; height: 1; fill: width; background: border }
+        Text {
+          text: str.editTags; fontSize: 15; fill: width; padding: [12, 12]
+          onTap: {
+            menu = ""
+            tagDraft = get(appTags, a.key, "")
+            tagApp = a
+          }
+        }
         for w in a.actions {
           Text { text: get(str, w, w); fontSize: 15; fill: width; padding: [12, 12]; onTap: { menu = ""; appAction(w, a.key) } }
         }
@@ -339,7 +457,6 @@ panel "app drawer" {
       padding: [4, 10]
       radius: 16 * corners
       onTap: launcher("store:apps")
-      onLongPress: { haptic(); menu = "launcher:store" }
       Box {
         size: 52
         radius: 12
@@ -347,14 +464,25 @@ panel "app drawer" {
         align: center
         Image { src: bag; size: 34; tint: accent; label: str.appStore }
       }
-      Name { name: str.appStore }
-      Popup {
-        visible: menu == "launcher:store"
-        position: above
-        onDismiss: menu = ""
-        width: 200
-        gap: 0
-        Text { text: str.pin; fontSize: 15; fill: width; padding: [12, 12]; onTap: { menu = ""; appAction("pin", "launcher:store") } }
+      Text { text: str.appStore; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
+    }
+  }
+
+  component OrderGear(label) {
+    Row {
+      align: center
+      gap: 0
+      Text { text: "·"; color: muted }
+      Box {
+        size: 44
+        align: center
+        ripple: false
+        onTap: {
+          draggedRow = null
+          dragDistance = 0
+          reordering = true
+        }
+        Image { src: gear; size: 16; tint: accent; label: label }
       }
     }
   }
@@ -362,7 +490,205 @@ panel "app drawer" {
   Column {
     gap: 0
     padding: [12, 0]
+    if reordering {
+      Column {
+        fill: width
+        weight: 1
+        padding: [8, 8]
+        Row {
+          fill: width
+          align: center
+          gap: 8
+          Text { text: openedGroup == null ? groupText.orderGroups : groupText.orderApps; weight: 1 }
+          Button {
+            text: groupText.done
+            onTap: { reordering = false; draggedRow = null; dragDistance = 0 }
+          }
+        }
+        Text { text: groupText.drag; color: muted; padding: [0, 8] }
+        Column {
+          fill: width
+          weight: 1
+          gap: 0
+          lazy: true
+          for item, i in orderRows key item.id {
+            Row {
+              fill: width
+              height: orderRowHeight
+              align: center
+              padding: [8, 0]
+              radius: 8 * corners
+              background: dropRow == i ? alpha(accent, 0.22) : draggedRow == i ? surface : transparent
+              gap: 6
+              Box {
+                width: 36
+                height: orderRowHeight
+                align: center
+                drag: vertical
+                onPress: { draggedRow = null; dragDistance = 0 }
+                onDrag: {
+                  draggedRow = i
+                  dragDistance = dragDistance + dy
+                }
+                onDragEnd: {
+                  if dropRow != null && dropRow != i {
+                    let target = orderRows[dropRow].id
+                    let order = openedGroup == null
+                      ? {action: "order-groups", tab: tab, id: item.id, target: target}
+                      : {action: "order-apps", id: openedGroup, key: item.id, target: target}
+                    orderResponse = run(groupCommand + sh(toJson(merge(order, {seed: legacyCatalog}))))
+                  }
+                  draggedRow = null
+                  dragDistance = 0
+                }
+                Text { text: "≡"; fontSize: 22; color: accent }
+              }
+              Text { text: item.name; weight: 1; maxLines: 1 }
+            }
+          }
+        }
+      }
+    }
+    if editingGroup {
+      Column {
+        fill: width
+        weight: 1
+        gap: 8
+        padding: [12, 12]
+        Input {
+          text: currentGroup.name ?? ""
+          placeholder: groupText.name
+          fill: width
+          onChange: groupDraft = set(groupDraft, "name", value)
+        }
+        Input { placeholder: groupText.filter; fill: width; onChange: groupFilter = value }
+        Row {
+          gap: 8
+          Button {
+            text: str.saveTags
+            color: trim(groupDraft.name) == "" ? muted : accent
+            onTap: {
+              let name = trim(groupDraft.name)
+              if name != "" {
+                let saved = {name: name, tab: groupDraft.tab, keys: groupDraft.keys}
+                if openedGroup == null {
+                  creationRequest = creationRequest + 1
+                  pendingCreation = creationRequest
+                  createResponse = run(groupCommand + sh(toJson({action: "create", group: saved, seed: legacyCatalog, request: pendingCreation})))
+                } else {
+                  run(groupCommand + sh(toJson(merge({action: "edit", id: openedGroup, group: saved}, {seed: legacyCatalog}))))
+                }
+                groupDraft = null
+              }
+            }
+          }
+          Button { text: str.cancelTags; onTap: groupDraft = null }
+        }
+        Column {
+          fill: width
+          weight: 1
+          lazy: true
+          for a in editApps key a.key {
+            Row {
+              fill: width
+              align: center
+              gap: 12
+              padding: [6, 8]
+              onTap: {
+                let keys = groupDraft.keys
+                groupDraft = set(groupDraft, "keys", contains(keys, a.key) ? keys.filter(k => k != a.key) : keys + [a.key])
+              }
+              AppIcon { a: a; iconSize: 28 }
+              Text { text: contains(groupDraft.keys, a.key) ? "☑" : "☐"; fontSize: 18; color: accent }
+              Text { text: a.name; weight: 1; maxLines: 1 }
+            }
+          }
+        }
+      }
+    }
+    if showingGroup && !drawerBusy {
+      Column {
+        fill: width
+        weight: 1
+        lazy: true
+        Text { text: currentGroup.name; fill: width; padding: [8, 12]; maxLines: 1 }
+        if confirmDeleteGroup {
+          Text { text: groupText.confirm; padding: [12, 8] }
+          Row {
+            padding: [12, 4]
+            Button {
+              text: groupText.erase
+              color: red
+              onTap: {
+                run(groupCommand + sh(toJson(merge({action: "delete", id: openedGroup}, {seed: legacyCatalog}))))
+                openedGroup = null
+                confirmDeleteGroup = false
+              }
+            }
+            Button { text: str.cancelTags; onTap: confirmDeleteGroup = false }
+          }
+        } else {
+          Row {
+            padding: [12, 4]
+            Button {
+              text: groupText.edit
+              onTap: { groupFilter = ""; groupDraft = currentGroup }
+            }
+            Button { text: groupText.erase; onTap: confirmDeleteGroup = true }
+            if len(groupApps) > 1 {
+              OrderGear { label: groupText.orderApps }
+            }
+          }
+        }
+        if len(groupApps) == 0 {
+          Text { text: groupText.empty; color: muted; padding: [12, 10] }
+        }
+        for cells, r in chunk(groupApps, cols) key "group-apps:" + r {
+          Row {
+            fill: width
+            gap: 0
+            for a in cells { Cell { a: a; picked: false } }
+            for n in range(0, cols - len(cells)) { Spacer { weight: 1 } }
+          }
+        }
+      }
+    }
+    if editingTags {
+      Column {
+        fill: width
+        gap: 8
+        padding: [12, 12]
+        Text { text: str.editTags + " · " + tagApp.name; maxLines: 1 }
+        Input {
+          text: get(appTags, tagApp.key, "")
+          placeholder: str.tagsHint
+          fill: width
+          focus: true
+          onChange: tagDraft = value
+          onSubmit: {
+            let tags = split(value, ",").map(tag => trim(tag)).filter(tag => tag != "")
+            appTags = len(tags) == 0 ? remove(appTags, tagApp.key) : set(appTags, tagApp.key, join(tags, ", "))
+            pick = null
+            tagApp = null
+          }
+        }
+        Row {
+          gap: 8
+          Button {
+            text: str.saveTags
+            onTap: {
+              let tags = split(tagDraft, ",").map(tag => trim(tag)).filter(tag => tag != "")
+              appTags = len(tags) == 0 ? remove(appTags, tagApp.key) : set(appTags, tagApp.key, join(tags, ", "))
+              pick = null
+              tagApp = null
+            }
+          }
+          Button { text: str.cancelTags; onTap: tagApp = null }
+        }
+      }
+    }
     Row {
+      visible: !drawerBusy && !showingGroup
       align: center
       padding: [0, 12, 0, 8]
       gap: 0
@@ -383,7 +709,7 @@ panel "app drawer" {
       }
     }
     Column {
-      visible: !searching
+      visible: !searching && !drawerBusy && !showingGroup
       lazy: true
       weight: 1
       fill: width
@@ -397,6 +723,18 @@ panel "app drawer" {
             align: center
             padding: [8, 12, 0, 4]
             Text { text: row.title; color: muted; weight: 1 }
+            if row.groups == true {
+              Text {
+                text: groupText.add; color: accent; padding: [8, 8]
+                onTap: {
+                  groupFilter = ""
+                  groupDraft = {name: "", tab: tab, keys: []}
+                }
+              }
+              if len(tabGroups) > 1 {
+                OrderGear { label: groupText.orderGroups }
+              }
+            }
             Text { text: "[" + (d.work.paused ? str.turnOn : str.pause) + "]"; visible: row.work == true; color: accent; onTap: workApps("toggle") }
             Text { text: "[" + (d.linux == "installing" ? str.installing : str.installLinux) + "]"; visible: row.offer == true; color: accent; onTap: launcher("linux") }
           }
@@ -405,7 +743,9 @@ panel "app drawer" {
             fill: width
             gap: 0
             for a in row.cells {
-              if a.store == true {
+              if row.groups == true {
+                GroupCell { g: a }
+              } else if a.store == true {
                 StoreCell { }
               } else {
                 Cell { a: a; picked: false }
@@ -418,7 +758,7 @@ panel "app drawer" {
       }
     }
     Column {
-      visible: searching
+      visible: searching && !drawerBusy
       lazy: true
       reverse: true
       weight: 1
@@ -433,9 +773,12 @@ panel "app drawer" {
         }
       }
     }
+    if tagSearch && len(hits) == 0 && !drawerBusy {
+      Text { text: str.noTagsFound; color: muted; padding: [12, 10] }
+    }
     // The one line above the bar that sends what's typed to the agent; outlined when that's what Enter does.
     Row {
-      visible: searching
+      visible: searching && !tagSearch && !drawerBusy
       fill: width
       gap: 4
       padding: [12, 10]

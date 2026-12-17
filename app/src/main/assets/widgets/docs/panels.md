@@ -75,3 +75,21 @@ highlight (drawer.owl keeps a `pick`). Up and Down come only while what's typed 
 between its lines. Without `onKey`, the keys stay with the bar and do what they do in any text field. `open(...)` and `appAction(...)` leave the
 panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter`, `opacity`, `keyboard` and
 `fps`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.
+
+### Back and dismissal
+
+In OWL 34, set `back` to an expression that is true when the panel has an inner
+view to leave, and pair it with `onBack` to return to the main view. The Back
+gesture dismisses the panel when `back` is false. Use `onClose` to clear
+temporary state when a swipe or Back dismisses the panel.
+
+```owl
+panel {
+  meta { owl: 34 }
+  state details = false
+  back: details
+  onBack: details = false
+  onClose: details = false
+  Button { text: details ? "Details" : "Show details"; onTap: details = true }
+}
+```

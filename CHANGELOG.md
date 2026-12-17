@@ -4,6 +4,12 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 1.22.1 (versionCode 59)
+
+- The app drawer resets its search and open group when dismissed. Back returns
+  from an open group to the drawer, and Back from the main drawer closes it.
+- The “Дела” widget asks the keyboard to capitalize the start of a new task.
+
 ## 1.22.0 (versionCode 58) – 2026-12-16
 
 - Widgets read the phone's sensors (owl 33): which way it points (`android.compass`), the steps walked today

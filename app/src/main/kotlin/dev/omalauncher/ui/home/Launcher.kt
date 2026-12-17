@@ -125,7 +125,13 @@ private fun DesktopScreen(
             state.shared != null -> state.shared = null
             state.sharing != null -> state.sharing = null
             runtime.widgets.openScreen != null -> runtime.widgets.openScreen = null
-            state.pulled != null -> state.closePull()
+            state.pulled != null -> {
+                if (state.pulled?.let { runtime.widgets.panelInstance(it)?.second?.goUp() } != true) state.closePull()
+            }
+            state.drawer.value > 0.01f -> {
+                val drawer = runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it)?.second }
+                if (drawer?.goUp() == true) state.query = "" else state.close()
+            }
             else -> state.close()
         }
     }
@@ -203,9 +209,9 @@ private fun DesktopScreen(
 
     val drawer = runtime.widgets.drawerPanel()
     val shownPanels by remember(state, drawer) {
-        derivedStateOf { setOfNotNull(drawer?.takeIf { state.drawer.value > 0f }, state.pulled?.takeIf { state.pull.value > 0f }) }
+        derivedStateOf { setOfNotNull(drawer?.takeIf { state.drawer.value > 0.01f }, state.pulled?.takeIf { state.pull.value > 0f }) }
     }
-    LaunchedEffect(shownPanels) { runtime.widgets.shownPanels = shownPanels }
+    LaunchedEffect(runtime, shownPanels) { runtime.widgets.updateShownPanels(shownPanels) }
     LaunchedEffect(state) {
         runtime.widgets.panelCloses.collect { name ->
             if (name == state.pulled) state.closePull() else if (name == runtime.widgets.drawerPanel()) state.close()

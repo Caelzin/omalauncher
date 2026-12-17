@@ -325,6 +325,7 @@ class Program(
     val screenTitle: Ev? = null,
     val back: Ev? = null,
     val onBack: Action? = null,
+    val onClose: Action? = null,
     val edge: Boolean = false,
     val onSubmit: Action? = null,
     val onKey: Action? = null,

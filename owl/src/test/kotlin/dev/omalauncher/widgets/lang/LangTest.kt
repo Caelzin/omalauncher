@@ -754,6 +754,36 @@ class LangTest {
         assertTrue(compileError("widget \"t\" {\nsource r = stream('tail -f x') status\nText { text: r }\n}").contains("status only works on cmd"))
     }
 
+    @Test fun drawerBackAndDismissalClearNavigationWithoutChangingSavedGroups() {
+        val src = java.io.File("../app/src/main/assets/widgets/drawer.owl").readText()
+        val drawer = Compiler.compile(src)
+        val host = TestHost(drawer)
+        val env = Env.root(host)
+        fun slot(name: String) = drawer.globals.indexOfFirst { it is Global.State && it.name == name }
+        val opened = slot("openedGroup")
+        val pending = slot("pendingCreation")
+        val groups = slot("appGroups")
+        val savedGroups = Lst(listOf(Str("saved group")))
+        val back = requireNotNull(drawer.back)
+        val onBack = requireNotNull(drawer.onBack)
+        val onClose = requireNotNull(drawer.onClose)
+
+        assertFalse(back(env).truthy)
+        host.write(opened, Str("folder"))
+        assertTrue(back(env).truthy)
+        onBack.run(env, emptyList())
+        assertFalse(back(env).truthy)
+
+        host.write(opened, Str("folder"))
+        host.write(pending, Num(1.0))
+        host.write(groups, savedGroups)
+        onClose.run(env, emptyList())
+        assertFalse(back(env).truthy)
+        assertEquals(Null, host.read(pending))
+        assertEquals(savedGroups, host.read(groups))
+        assertTrue(compileError(src.replace("owl: 34", "owl: 33")).contains("Panel.back needs owl 34"))
+    }
+
     @Test fun bundledWidgetsCompile() {
         val dir = java.io.File("../app/src/main/assets/widgets")
         val files = dir.walk().filter { it.extension == "owl" }.toList()

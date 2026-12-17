@@ -1192,6 +1192,10 @@ class WidgetInstance(
 
     fun enterHint(): String? = program.enter?.let { eval(it, root, "enter").text() }
 
+    fun panelClosed() {
+        program.onClose?.run(root, emptyList())
+    }
+
     fun panelOpacity(): Float = program.opacity?.let { eval(it, root, "opacity").num()?.toFloat()?.coerceIn(0f, 1f) } ?: 0.97f
 
     fun submit(text: String): Boolean {

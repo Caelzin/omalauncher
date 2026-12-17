@@ -263,6 +263,13 @@ class WidgetEngine(
     }
 
     var shownPanels by mutableStateOf(emptySet<String>())
+        private set
+
+    fun updateShownPanels(shown: Set<String>) {
+        val closed = shownPanels - shown
+        shownPanels = shown
+        closed.forEach { instances[it]?.panelClosed() }
+    }
 
     val panelCloses = MutableSharedFlow<String>(extraBufferCapacity = 4)
 
@@ -1140,7 +1147,8 @@ class WidgetEngine(
             for (name in assets.list("widgets/docs").orEmpty()) add(asset("widgets/docs/$name", File(dir, "docs/$name"), Policy.Owned))
             for (name in assets.list("widgets/examples").orEmpty()) add(asset("widgets/examples/$name", File(dir, "examples/$name"), Policy.Seeded))
             for (name in assets.list("widgets").orEmpty().filter { it.endsWith(".owl") }) add(asset("widgets/$name", File(dir, name), Policy.Seeded))
-            add(asset("widgets/$DRAWER", File(dir, STOCK_DRAWER), Policy.Owned))
+            add(asset("panel-fallbacks/$DRAWER", File(dir, STOCK_DRAWER), Policy.Owned))
+            add(asset("panel-fallbacks/publish-drawer-groups.py", File(dir, "bin/publish-drawer-groups.py"), Policy.Owned))
             add(asset("widgets/$KEYBAR", File(dir, STOCK_KEYBAR), Policy.Owned))
             add(asset("widgets/$STRIP", File(dir, STOCK_STRIP), Policy.Owned))
         }

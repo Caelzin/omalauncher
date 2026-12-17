@@ -456,12 +456,18 @@ class Compiler private constructor(
         triggers: List<Trigger>,
     ): Program {
         since(PANEL_FILE, 0)
-        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "fps") }?.let {
-            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens) and fps (how often it animates); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
+        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "fps", "back") }?.let {
+            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens) fps (how often it animates) and back (when Back stays inside the panel); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
         }
-        body.handlers.firstOrNull { it.name != "onSubmit" && it.name != "onKey" }?.let {
-            fail("handlers go on the nodes inside a panel; only onSubmit (Enter in the prompt bar) and onKey (its arrow and Tab keys) go at its top", it.pos)
+        body.handlers.firstOrNull { it.name !in setOf("onSubmit", "onKey", "onBack", "onClose") }?.let {
+            fail("handlers go on the nodes inside a panel; only onSubmit, onKey, onBack and onClose go at its top", it.pos)
         }
+        val backProp = body.props.firstOrNull { it.name == "back" }
+        val onBackHandler = body.handlers.firstOrNull { it.name == "onBack" }
+        if ((backProp == null) != (onBackHandler == null)) {
+            fail("a panel needs both back and onBack to handle Back", backProp?.pos ?: onBackHandler!!.pos)
+        }
+        val onCloseHandler = body.handlers.firstOrNull { it.name == "onClose" }
         body.items.firstOrNull { it is Item.Node && it.type == "screen" }?.let { fail("a panel is a screen already: put its nodes at the top, without screen { }", it.pos) }
         nodes = 0
         maxNodes = MAX_SCREEN_NODES
@@ -471,6 +477,9 @@ class Compiler private constructor(
         openScreen?.let { fail("screen() opens a widget's screen { }; a panel is open already, and close() closes it", it) }
         val onSubmit = body.handlers.firstOrNull { it.name == "onSubmit" }?.let { handler(it, root) }
         val onKey = body.handlers.firstOrNull { it.name == "onKey" }?.let { since("onKey", it.pos); handler(it, root) }
+        val back = backProp?.let { since("Panel.back", it.pos); ex(it.value, root) }
+        val onBack = onBackHandler?.let { handler(it, root) }
+        val onClose = onCloseHandler?.let { since("Panel.onClose", it.pos); handler(it, root) }
         val enter = body.props.firstOrNull { it.name == "enter" }?.let { ex(it.value, root) }
         val opacity =
             body.props.firstOrNull { it.name == "opacity" }?.let {
@@ -494,6 +503,9 @@ class Compiler private constructor(
             rtl = level >= RTL_LEVEL && textsRtl,
             globals = globals,
             screen = tree,
+            back = back,
+            onBack = onBack,
+            onClose = onClose,
             onSubmit = onSubmit,
             onKey = onKey,
             enter = enter,
