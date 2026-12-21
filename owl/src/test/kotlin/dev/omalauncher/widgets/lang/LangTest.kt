@@ -781,8 +781,6 @@ class LangTest {
         assertFalse(back(env).truthy)
         assertEquals(Null, host.read(pending))
         assertEquals(savedGroups, host.read(groups))
-        // Both Back handling and upstream pixel icons require OWL 34. Which one
-        // is diagnosed first in the actual drawer is not part of the contract.
         assertTrue(compileError(src.replace("owl: 34", "owl: 33")).contains("needs owl 34"))
         val legacyBackPanel = """
             panel "back check" {
