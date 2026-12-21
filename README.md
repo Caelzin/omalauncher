@@ -1,6 +1,10 @@
 # Omalauncher
 
-Персональная сборка на базе Omalauncher **v1.22.0**. Исходный коммит `ce4e9eae431e4830cd146ca4306d3f21a5dd5e0f`. [Версия оригинала](https://github.com/SimonSchubert/omalauncher/releases/tag/v1.22.0)
+Персональная сборка на базе Omalauncher **v2.1.0**. Исходный коммит `8ea08ac9cdf2daf337e6a45879bcb9db20f8bf55`. [Версия оригинала](https://github.com/SimonSchubert/omalauncher/releases/tag/v2.1.0)
+
+## Upstream v2.1.0
+
+The upstream changes are integrated while preserving the personal drawer, groups, and tasks widget. The upstream backup does not include the separate drawer-groups catalog; keep that file backed up as before.
 
 ## Что изменилось в 1.22.1
 

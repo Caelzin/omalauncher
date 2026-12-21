@@ -781,7 +781,18 @@ class LangTest {
         assertFalse(back(env).truthy)
         assertEquals(Null, host.read(pending))
         assertEquals(savedGroups, host.read(groups))
-        assertTrue(compileError(src.replace("owl: 34", "owl: 33")).contains("Panel.back needs owl 34"))
+        assertTrue(compileError(src.replace("owl: 34", "owl: 33")).contains("needs owl 34"))
+        val legacyBackPanel = """
+            panel "back check" {
+                meta { owl: 33 }
+                state opened = true
+                back: opened
+                onBack: opened = false
+                Text { text: "back" }
+            }
+        """.trimIndent()
+        assertTrue(compileError(legacyBackPanel).contains("Panel.back needs owl 34"))
+        assertTrue(compileError("widget {\n meta { owl: 33 }\n Text { text: pixelIcons }\n}").contains("pixelIcons needs owl 34"))
     }
 
     @Test fun bundledWidgetsCompile() {

@@ -95,6 +95,7 @@ a module folder; the OWL language is under
   (`UiImportTest`): what other packages share with it goes in `theme/`,
   `graphics/`, `storage/`, `apps/` or `system/`
 - `upgrade/`: how installs follow app updates (see below)
+- `backup/`: export and import of the launcher's own data (see Export and import)
 
 ## Rendering
 
@@ -303,7 +304,9 @@ without Linux); rerun `scripts/fetch-theme-colors.sh` with it, since first run
 fetches only the picked theme's colors and first background by the names that
 script bundles, and the download fetches the files it lists in
 `assets/omarchy-files.txt` one by one (about 80 MB, where the repo's tarball
-is 180), keeping what arrived across interrupted attempts.
+is 180), keeping what arrived across interrupted attempts. A failed download is
+tried again after 5 seconds, then at longer waits for a bit over an hour, and on
+the next start.
 
 Guest processes die with the app, so the Wayland protocol, the socket and the
 guest environment carry no state across an update. A guest command's leftover
@@ -315,6 +318,36 @@ guest process is killed, the foreground service goes, and `Proot.process`
 refuses to start another until it's started again. The `linux_stopped`
 preference keeps it stopped across restarts; meanwhile the Wayland server and
 the bridges stay up, and whatever needs Linux opens its settings.
+
+## Export and import
+
+Settings › backup writes the launcher's data to one file and reads it back, so
+it can move to an install signed with another key (Play to GitHub), where
+Android wants the old app uninstalled first. Linux and connected devices aren't
+in it.
+
+- `BackupPart` is what the export screen lists to tick, each with its size; an
+  import replaces only the parts its file holds. `BackupContents` lists what is
+  saved, in which part, and what is left out. New preference
+  files, keys in the `launcher` preferences and files under `files/` go in one
+  of the lists; `BackupContentsTest` fails until they do.
+- `BackupFile` is the format: a `.tar.gz` with `manifest.json` first, then
+  `prefs.json` and `files/`. A file from a newer launcher is refused. Older
+  data needs no conversion here: the readers migrate it (`Versioned`).
+- Widgets' secrets are sealed with a key Android never gives out, so an export
+  opens them and locks them with a password (`BackupKeys`, in `keys.json`). An
+  import seals them again for this install before anything else is written.
+- Linux itself isn't in the file, only the names of the packages the user added
+  (`LinuxAppList`). After an import they wait in `files/linux-apps.json`, and
+  settings › packages offers to install them with whatever widgets still need.
+- Widgets that aren't in the file stay, with their values and secrets
+  (`WidgetMerge`). For a widget in both, the file's version and values win, and
+  its secrets too if the file has them.
+- An import unpacks into `files/backup/staging` and restarts the launcher.
+  `App.attachBaseContext` then swaps it in (`BackupSwap`) before anything reads
+  the data. What it replaces waits in `files/backup/previous` until it's done,
+  and goes back if it fails.
+  A start killed halfway is finished by the next one.
 
 ## Speech
 
@@ -360,6 +393,42 @@ updater (see Updates), both builds run the same code:
 
 A flavor-specific class (`app/src/foss` and `app/src/play`) is only for code
 the other build can't ship, like Play's closed-source update library.
+
+## The screen agent
+
+`omalauncher screen` lets agents in Linux see the phone's screen and use it.
+It runs on `ScreenAgent`, the foss build's only accessibility service, which
+also locks the screen for the double-tap gesture; code checks
+`ScreenAgent.declared(context)`, and the guest's AGENTS.md describes the
+commands only where it is (`BuildLimits.SCREEN`).
+
+- `linux/ScreenCommands.kt` parses the words and does the checks, in this
+  order: declared, turned on, the phone unlocked, the user's consent. It
+  talks to the phone through `ScreenControl`, so its tests run on the JVM
+  with a fake.
+- `system/ScreenReader.kt` turns the window on top into numbered nodes;
+  `system/ScreenAccess.kt` taps, types, scrolls and opens apps. `NodeIds`
+  keeps a node's id for as long as it and its list row say the same, across listings, and
+  never gives the id to another node: a list row that came to show something
+  else is refused. A row's
+  text is listed once, on the row: ids skip the nodes that only repeat it.
+- Acting in an app, this launcher included, needs the user's yes, per app,
+  on a card at the bottom of the screen (`ui/voice/ScreenAsk.kt`, kept by
+  `system/ScreenApps.kt`): ten minutes, or always until the service is
+  turned off. Gestures are refused while the card shows, so an agent can't
+  tap its own yes. Commands run one at a time, and after the yes the target
+  is looked up again: if the screen changed meanwhile, nothing happens. A
+  command acts within 100 s or not at all, as the script in the guest gives
+  up after two minutes.
+  Reading the screen, opening an app and Android's own places (back, home,
+  recents, notifications, quick settings) don't ask.
+- While a voice conversation runs, `ui/voice/FloatingBubble.kt` keeps its
+  orb over other apps. It is an accessibility overlay (`ui/Overlay.kt`);
+  those windows sit above the status bar, so Voice itself stays an activity
+  started over the app. A screen command first sends Voice to the back, so
+  the agent sees the app. When the user types rather than talks, the answer
+  (or an approval the agent waits for) then shows on a card over the app,
+  `VoiceSession.unseen`, until they close it or go back to Voice.
 
 ## Where to change what
 
@@ -422,3 +491,4 @@ they cover, in `owl/src/test` or `app/src/test`.
   `Runtime.kt`), synced by `upgrade/ManagedFiles.kt`. See "Updates" above.
 - **A saved format** (preferences, JSON in `files/`): it is stored through
   `upgrade/Versioned.kt`: bump its version and add a migration; never drop the old reader.
+  A new file or preference also goes in `backup/BackupContents.kt`.
