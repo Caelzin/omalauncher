@@ -34,16 +34,13 @@ agent and settings changed from their defaults. It cold-starts the build many ti
 languages and fails on a crash. A debug build is not enough: 1.9.0's startup crash only showed
 in a release build with Linux and an agent, in a language Parakeet knows.
 
-The tag starts `.github/workflows/release.yml`: it runs the tests, builds the
-signed APK and attaches it to a GitHub release with `SHA256SUMS` and the R8
-`mapping.txt`, using `changelogs/<versionCode>.txt` as the notes (it fails
-without one). That APK is the `foss` build, without Play's closed-source in-app
-update library, so F-Droid can build the same thing; fastlane uploads the `play`
-build. Their R8 mappings differ, so the release carries both:
-`mapping-<version>.txt` for the APK and `mapping-play-<version>.txt`, which
-retraces Play crashes (the workflow builds the play AAB for it; the same commit
-gives the same mapping as the one fastlane uploaded). A trace's `r8-map-id`
-matches the `# pg_map_id` at the top of the right one.
+For this personal fork, open a PR and wait for its CI checks to pass before
+merging. Verify that main has the exact tested tree before creating a version
+tag; if main has changed outside the PR, run CI manually on that exact commit.
+The tag starts `.github/workflows/release.yml`, builds the signed FOSS APK and
+publishes it with `SHA256SUMS` and its R8 `mapping-<version>.txt`, using
+`changelogs/<versionCode>.txt` as the notes. Tests already ran in CI.
+The release workflow does not build the Play AAB.
 
 Once the workflow has published the release, install its APK over an existing install with
 `adb install -r` on a phone with Play Protect on, and do it before announcing the release.

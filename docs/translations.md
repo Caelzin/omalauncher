@@ -2,8 +2,8 @@
 
 How the launcher's text should read in each language. Read this before adding or
 changing anything in `app/src/main/res/values-*/`. `TranslationsTest` checks what
-a test can: missing strings, placeholders, plural forms, German case and the
-wrong form of address. Whether a sentence reads well is up to you.
+a test can: missing strings, placeholders, plural forms and the wrong form of
+address. This fork keeps English and Russian only.
 
 ## Everywhere
 
@@ -14,51 +14,21 @@ wrong form of address. Whether a sentence reads well is up to you.
   look for a shorter word.
 - Where the English starts in lower case, so does the translation, except for
   names and acronyms (GPU, SMS) and what the language always capitalizes.
-- Linux is written as in the English string, `linux` or `Linux`. Korean always
-  capitalizes it.
+- Linux is written as in the English string, `linux` or `Linux`.
 - Keep as they are: names (Omalauncher, Omaracle, Omarchy, Arch, Claude Code, GitHub),
   commands, paths, file names and `owl`.
 - Keep every placeholder (`%1$s`). They may move. A plural form that stands for
   exactly one number may leave the number out. A form that also covers other
-  numbers (Russian and Ukrainian `one`: 1, 21, 31) keeps it.
+  numbers (Russian `one`: 1, 21, 31) keeps it.
 - `%1$s` is often a name whose gender and ending you don't know. Build the
   sentence so it needs neither. The same goes for a value like "nothing", which
   needs a negated verb in some languages: `drawer: %1$s` always works.
-- In Arabic and Persian, names and paths inside a sentence are wrapped in
-  U+2068 and U+2069, as the strings there do.
 
 ## Address
 
 | Folder | Language | Address |
 |---|---|---|
-| ar | Arabic | neutral: verbal nouns for actions, masculine singular where a command is needed |
-| b+zh+Hant | Traditional Chinese | 你, Taiwanese terms |
-| cs | Czech | formal: vy, lower case |
-| da | Danish | informal: du |
-| de | German | informal: du, all lower case wherever the English is |
-| el | Greek | informal: εσύ, nouns for actions on labels; "widget" and "launcher" stay as they are |
-| es | Spanish | informal: tú, words understood in Spain and Latin America |
-| fa | Persian | polite: شما |
-| fi | Finnish | informal: sinä, mostly through verb endings; Voice is "Puhe", the launcher "käynnistin" |
-| fr | French | informal: tu |
-| hu | Hungarian | informal: te |
-| in | Indonesian | informal: kamu |
-| it | Italian | informal: tu |
-| ja | Japanese | polite: です/ます in sentences, plain nouns on labels |
-| ko | Korean | polite: -세요 for requests, -습니다 for statements, plain nouns on labels |
-| nb | Norwegian (Bokmål) | informal: du; "widget" (widgeten, widgeter) and "launcher" stay as they are |
-| nl | Dutch | informal: je |
-| pl | Polish | informal: ty, avoiding gendered past forms |
-| pt | Brazilian Portuguese | você |
-| ro | Romanian | informal: tu |
 | ru | Russian | formal: вы, lower case |
-| sk | Slovak | formal: vy, lower case; "widget" and "launcher" are declined (widgety, launchera) |
-| sv | Swedish | informal: du |
-| th | Thai | neutral and polite, คุณ where needed, no ครับ/ค่ะ |
-| tr | Turkish | informal: sen |
-| uk | Ukrainian | formal: ви, lower case |
-| vi | Vietnamese | bạn |
-| zh | Simplified Chinese | 你 |
 
 ## Terms
 
