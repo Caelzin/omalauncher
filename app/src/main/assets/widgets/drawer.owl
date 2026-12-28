@@ -152,6 +152,7 @@ panel "app drawer" {
       pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유"
       settings: "설정"; turnOn: "사용"; pause: "일시중지"; installing: "설치 중…"; installLinux: "linux 설치"
       open: "열기"; ask: "묻기"; askInstallLinux: "에이전트에게 묻기 · linux 설치"; askInstallAgent: "에이전트에게 묻기 · 에이전트 설치"
+      editTags: "태그"; tagsHint: "태그를 쉼표로 구분하세요"; saveTags: "저장"; cancelTags: "취소"; noTagsFound: "이 태그가 있는 앱이 없습니다"
       askAgent: (bin, text) => "${bin}에게 묻기: ${text}"
     }
     pl {
@@ -160,6 +161,7 @@ panel "app drawer" {
       pin: "dodaj do ekranu głównego"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij"
       settings: "ustawienia"; turnOn: "włącz"; pause: "wstrzymaj"; installing: "instalowanie…"; installLinux: "zainstaluj linux"
       open: "otwórz"; ask: "zapytaj"; askInstallLinux: "zapytaj agenta · zainstaluj linux"; askInstallAgent: "zapytaj agenta · zainstaluj go"
+      editTags: "Tagi"; tagsHint: "Oddziel tagi przecinkami"; saveTags: "Zapisz"; cancelTags: "Anuluj"; noTagsFound: "Brak aplikacji z tym tagiem"
       askAgent: (bin, text) => "zapytaj ${bin}: ${text}"
     }
     th {
@@ -168,6 +170,7 @@ panel "app drawer" {
       pin: "เพิ่มลงในหน้าจอหลัก"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์"
       settings: "การตั้งค่า"; turnOn: "เปิด"; pause: "หยุดชั่วคราว"; installing: "กำลังติดตั้ง…"; installLinux: "ติดตั้ง linux"
       open: "เปิด"; ask: "ถาม"; askInstallLinux: "ถามเอเจนต์ · ติดตั้ง linux"; askInstallAgent: "ถามเอเจนต์ · ติดตั้งเอเจนต์ก่อน"
+      editTags: "แท็ก"; tagsHint: "คั่นแท็กด้วยเครื่องหมายจุลภาค"; saveTags: "บันทึก"; cancelTags: "ยกเลิก"; noTagsFound: "ไม่มีแอปที่มีแท็กนี้"
       askAgent: (bin, text) => "ถาม ${bin}: ${text}"
     }
     cs {
@@ -176,6 +179,7 @@ panel "app drawer" {
       pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet"
       settings: "nastavení"; turnOn: "zapnout"; pause: "pozastavit"; installing: "instaluje se…"; installLinux: "nainstalovat linux"
       open: "otevřít"; ask: "zeptat se"; askInstallLinux: "zeptat se agenta · nainstalovat linux"; askInstallAgent: "zeptat se agenta · nainstalovat ho"
+      editTags: "Štítky"; tagsHint: "Oddělte štítky čárkami"; saveTags: "Uložit"; cancelTags: "Zrušit"; noTagsFound: "Žádné aplikace s tímto štítkem"
       askAgent: (bin, text) => "zeptat se ${bin}: ${text}"
     }
     hu {
@@ -184,6 +188,7 @@ panel "app drawer" {
       pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás"
       settings: "beállítások"; turnOn: "bekapcsolás"; pause: "szüneteltetés"; installing: "telepítés…"; installLinux: "a linux telepítése"
       open: "megnyitás"; ask: "kérdezés"; askInstallLinux: "ügynök kérdezése · a linux telepítése"; askInstallAgent: "ügynök kérdezése · telepítsen egyet"
+      editTags: "Címkék"; tagsHint: "A címkéket vesszővel válaszd el"; saveTags: "Mentés"; cancelTags: "Mégse"; noTagsFound: "Nincs ilyen címkéjű alkalmazás"
       askAgent: (bin, text) => "${bin} kérdezése: ${text}"
     }
     ro {
@@ -192,6 +197,7 @@ panel "app drawer" {
       pin: "adaugă pe ecranul de pornire"; info: "informații despre aplicație"; uninstall: "dezinstalează"; remove: "elimină"; edit: "editează"; voice: "editează cu vocea"; share: "trimite"
       settings: "setări"; turnOn: "activează"; pause: "întrerupe"; installing: "se instalează…"; installLinux: "instalează linux"
       open: "deschide"; ask: "întreabă"; askInstallLinux: "întreabă un agent · instalează linux"; askInstallAgent: "întreabă un agent · instalează unul"
+      editTags: "Etichete"; tagsHint: "Separă etichetele prin virgule"; saveTags: "Salvează"; cancelTags: "Anulează"; noTagsFound: "Nicio aplicație cu această etichetă"
       askAgent: (bin, text) => "întreabă ${bin}: ${text}"
     }
     nl {
@@ -200,6 +206,7 @@ panel "app drawer" {
       pin: "toevoegen aan startscherm"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen"
       settings: "instellingen"; turnOn: "aanzetten"; pause: "onderbreken"; installing: "installeren…"; installLinux: "linux installeren"
       open: "openen"; ask: "vragen"; askInstallLinux: "vraag een agent · installeer linux"; askInstallAgent: "vraag een agent · installeer er een"
+      editTags: "Tags"; tagsHint: "Scheid tags met komma’s"; saveTags: "Opslaan"; cancelTags: "Annuleren"; noTagsFound: "Geen apps met deze tag"
       askAgent: (bin, text) => "vraag ${bin}: ${text}"
     }
     sv {
@@ -208,6 +215,7 @@ panel "app drawer" {
       pin: "lägg till på startskärmen"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela"
       settings: "inställningar"; turnOn: "slå på"; pause: "pausa"; installing: "installerar…"; installLinux: "installera linux"
       open: "öppna"; ask: "fråga"; askInstallLinux: "fråga en agent · installera linux"; askInstallAgent: "fråga en agent · installera en"
+      editTags: "Taggar"; tagsHint: "Separera taggar med kommatecken"; saveTags: "Spara"; cancelTags: "Avbryt"; noTagsFound: "Inga appar med den här taggen"
       askAgent: (bin, text) => "fråga ${bin}: ${text}"
     }
     el {
@@ -216,6 +224,7 @@ panel "app drawer" {
       pin: "προσθήκη στην αρχική"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση"
       settings: "ρυθμίσεις"; turnOn: "ενεργοποίηση"; pause: "παύση"; installing: "εγκατάσταση…"; installLinux: "εγκατάσταση linux"
       open: "άνοιγμα"; ask: "ερώτηση"; askInstallLinux: "ρώτα έναν πράκτορα · εγκατάσταση linux"; askInstallAgent: "ρώτα έναν πράκτορα · εγκατάστησε έναν"
+      editTags: "Ετικέτες"; tagsHint: "Χωρίστε τις ετικέτες με κόμματα"; saveTags: "Αποθήκευση"; cancelTags: "Ακύρωση"; noTagsFound: "Δεν υπάρχουν εφαρμογές με αυτή την ετικέτα"
       askAgent: (bin, text) => "ρώτα ${bin}: ${text}"
     }
     da {
@@ -224,6 +233,7 @@ panel "app drawer" {
       pin: "føj til startskærmen"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del"
       settings: "indstillinger"; turnOn: "slå til"; pause: "sæt på pause"; installing: "installerer…"; installLinux: "installer linux"
       open: "åbn"; ask: "spørg"; askInstallLinux: "spørg en agent · installer linux"; askInstallAgent: "spørg en agent · installer en"
+      editTags: "Tags"; tagsHint: "Adskil tags med kommaer"; saveTags: "Gem"; cancelTags: "Annuller"; noTagsFound: "Ingen apps med dette tag"
       askAgent: (bin, text) => "spørg ${bin}: ${text}"
     }
     fi {
@@ -232,6 +242,7 @@ panel "app drawer" {
       pin: "lisää aloitusnäytölle"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa"
       settings: "asetukset"; turnOn: "laita päälle"; pause: "keskeytä"; installing: "asennetaan…"; installLinux: "asenna linux"
       open: "avaa"; ask: "kysy"; askInstallLinux: "kysy agentilta · asenna linux"; askInstallAgent: "kysy agentilta · asenna agentti"
+      editTags: "Tunnisteet"; tagsHint: "Erota tunnisteet pilkuilla"; saveTags: "Tallenna"; cancelTags: "Peruuta"; noTagsFound: "Ei sovelluksia tällä tunnisteella"
       askAgent: (bin, text) => "kysy agentilta ${bin}: ${text}"
     }
     nb {
@@ -240,6 +251,7 @@ panel "app drawer" {
       pin: "legg til på startskjermen"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del"
       settings: "innstillinger"; turnOn: "slå på"; pause: "sett på pause"; installing: "installerer…"; installLinux: "installer linux"
       open: "åpne"; ask: "spør"; askInstallLinux: "spør en agent · installer linux"; askInstallAgent: "spør en agent · installer en"
+      editTags: "Tagger"; tagsHint: "Skill tagger med komma"; saveTags: "Lagre"; cancelTags: "Avbryt"; noTagsFound: "Ingen apper med denne taggen"
       askAgent: (bin, text) => "spør ${bin}: ${text}"
     }
     sk {
@@ -248,6 +260,7 @@ panel "app drawer" {
       pin: "pridať na plochu"; info: "informácie o aplikácii"; uninstall: "odinštalovať"; remove: "odstrániť"; edit: "upraviť"; voice: "upraviť hlasom"; share: "zdieľať"
       settings: "nastavenia"; turnOn: "zapnúť"; pause: "pozastaviť"; installing: "inštaluje sa…"; installLinux: "nainštalovať linux"
       open: "otvoriť"; ask: "opýtať sa"; askInstallLinux: "opýtať sa agenta · nainštalovať linux"; askInstallAgent: "opýtať sa agenta · nainštalovať ho"
+      editTags: "Značky"; tagsHint: "Oddeľte značky čiarkami"; saveTags: "Uložiť"; cancelTags: "Zrušiť"; noTagsFound: "Žiadne aplikácie s touto značkou"
       askAgent: (bin, text) => "opýtať sa ${bin}: ${text}"
     }
   }
