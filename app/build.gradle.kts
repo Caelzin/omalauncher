@@ -31,6 +31,8 @@ android {
         ndk { abiFilters += "arm64-v8a" }
     }
 
+    androidResources { localeFilters += listOf("en", "ru") }
+
     buildFeatures { buildConfig = true }
 
     // Play's in-app updates library is closed source; F-Droid builds the foss flavor, without it.
@@ -83,8 +85,6 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "debug")
         }
-        // en-XA and ar-XB: text that stays plain English or left-to-right there isn't in res/ yet.
-        debug { isPseudoLocalesEnabled = true }
     }
 }
 

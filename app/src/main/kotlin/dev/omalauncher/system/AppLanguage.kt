@@ -45,7 +45,6 @@ object AppLanguage {
 
     private const val KEY = "language"
 
-    /** Debug builds can still exercise right-to-left layouts with the Android pseudolocale. */
     var rightToLeft by mutableStateOf(false)
         private set
 
