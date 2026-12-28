@@ -1,10 +1,10 @@
 # Omalauncher
 
-Персональная сборка на базе Omalauncher **v2.1.0**. Исходный коммит `8ea08ac9cdf2daf337e6a45879bcb9db20f8bf55`. [Версия оригинала](https://github.com/SimonSchubert/omalauncher/releases/tag/v2.1.0)
+Персональная сборка на базе Omalauncher **v2.3.0**. Исходный коммит `56c15a2c84a114504c074882c7bb828baeb3965a`. [Версия оригинала](https://github.com/SimonSchubert/omalauncher/releases/tag/v2.3.0)
 
-## Upstream v2.1.0
+## Upstream v2.3.0
 
-The upstream changes are integrated while preserving the personal drawer, groups, and tasks widget. The upstream backup does not include the separate drawer-groups catalog; keep that file backed up as before.
+The upstream 2.2.0 and 2.3.0 changes are integrated while preserving the personal drawer, groups, and tasks widget. OWL 35 adds panel bar customization alongside the personal panel back/close and input capitalization features. See [the upstream changelog](CHANGELOG.md). The upstream backup does not include the separate drawer-groups catalog; keep that file backed up as before.
 
 ## Что изменилось в 1.22.1
 

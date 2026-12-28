@@ -273,10 +273,11 @@ private fun DesktopScreen(
             if ((panelShown || drawerKept) && drawer != null) {
                 val keys = if (panelShown) Modifier.holdsKeys(enters = false, traps = false) else Modifier
                 val hidden = remember(state) { { state.drawer.value <= 0.01f } }
-                CompositionLocalProvider(LocalMenuOpened provides release) {
+                CompositionLocalProvider(LocalMenuOpened provides release, LocalBackdrop provides backdrop) {
                     UpPanel(runtime, state, drawer, hidden, Modifier.placedWhile { panelShown }.then(slide).then(keys))
                 }
             }
+            if (!panelShown) RemovedBar(runtime, state, Modifier.align(Alignment.BottomCenter))
         }
         if (!railShown && (!runtime.terminals.typing || runtime.terminals.keyboardLeaving)) {
             Column(Modifier.graphicsLayer { if (!panelShown) translationX = state.barShift() * size.width }) {
@@ -302,7 +303,7 @@ private fun DesktopScreen(
 
     if (!panelShown) VoiceBubble(runtime, Modifier.safePadding())
     HomeMenu(runtime, state)
-    PulledPanel(runtime, state)
+    CompositionLocalProvider(LocalBackdrop provides backdrop) { PulledPanel(runtime, state) }
     ThemesOverlay(runtime, state)
     FileErrors(listOf(StyleStore.FILE to runtime.style.errors, HomeStore.FILE to runtime.widgets.home.errors) + runtime.gestureProblems())
 }
