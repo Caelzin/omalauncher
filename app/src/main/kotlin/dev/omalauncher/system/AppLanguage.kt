@@ -27,7 +27,7 @@ import dev.omalauncher.storage.LauncherData
  * for a home app ("Can't change activity type once set").
  */
 object AppLanguage {
-    val supported = listOf("en", "id", "es", "pt", "de", "zh", "zh-TW", "ru", "ja", "uk", "fr", "tr", "it", "vi", "ar", "fa", "ko", "pl", "th", "cs", "hu")
+    val supported = listOf("en", "ru")
 
     private val ownDigits = setOf("ar", "fa")
 
@@ -45,7 +45,6 @@ object AppLanguage {
 
     private const val KEY = "language"
 
-    /** res/values-ar and values-fa set R.bool.rtl. A Hebrew phone gets English, left to right. */
     var rightToLeft by mutableStateOf(false)
         private set
 

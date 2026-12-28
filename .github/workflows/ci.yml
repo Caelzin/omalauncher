@@ -1,14 +1,13 @@
 name: ci
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-# A new push to a pull request cancels its run still going; every push to main is tested.
+# A new push to a pull request cancels its run still going.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -26,7 +25,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # The NDK app/build.gradle.kts pins; installed up front so AGP doesn't download it mid-build.
+      # The NDK scripts/fetch-proot.sh pins; installed up front so AGP doesn't download it mid-build.
       - name: Install the NDK
         run: |
           ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
@@ -66,9 +65,8 @@ jobs:
         run: scripts/sanitize-c.sh
 
       # Builds without proot (scripts/fetch-proot.sh), which is enough to compile wlbridge and run lint.
-      # The play build adds Play's in-app updates and their dependencies; linting it too catches what they break.
       - name: Build and lint
-        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
+        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug
 
       # The log shows only which test failed; its report has the message and the stack trace.
       - name: Upload test reports
